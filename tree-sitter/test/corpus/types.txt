@@ -1,0 +1,132 @@
+================
+Seq type
+================
+
+type Foo = seq[int];
+
+---
+
+(source_file
+  (type_definition
+    name: (identifier)
+    type: (seq_type
+      (primitive_type))))
+
+================
+Set type
+================
+
+type Foo = set[bool];
+
+---
+
+(source_file
+  (type_definition
+    name: (identifier)
+    type: (set_type
+      (primitive_type))))
+
+================
+Map type
+================
+
+type Foo = map[int, string];
+
+---
+
+(source_file
+  (type_definition
+    name: (identifier)
+    type: (map_type
+      key_type: (primitive_type)
+      value_type: (primitive_type))))
+
+================
+Tuple type
+================
+
+type Foo = (int, bool);
+
+---
+
+(source_file
+  (type_definition
+    name: (identifier)
+    type: (tuple_type
+      (primitive_type)
+      (primitive_type))))
+
+================
+Named tuple type
+================
+
+type Foo = (x: int, y: bool);
+
+---
+
+(source_file
+  (type_definition
+    name: (identifier)
+    type: (named_tuple_type
+      (type_field
+        name: (identifier)
+        (primitive_type))
+      (type_field
+        name: (identifier)
+        (primitive_type)))))
+
+================
+Nested container types
+================
+
+type Foo = map[int, seq[set[bool]]];
+
+---
+
+(source_file
+  (type_definition
+    name: (identifier)
+    type: (map_type
+      key_type: (primitive_type)
+      value_type: (seq_type
+        (set_type
+          (primitive_type))))))
+
+================
+Named type
+================
+
+type Foo = MyType;
+
+---
+
+(source_file
+  (type_definition
+    name: (identifier)
+    type: (named_type
+      (identifier))))
+
+================
+All primitive types
+================
+
+type A = bool;
+type B = int;
+type C = float;
+type D = string;
+type E = event;
+type F = machine;
+type G = data;
+type H = any;
+
+---
+
+(source_file
+  (type_definition name: (identifier) type: (primitive_type))
+  (type_definition name: (identifier) type: (primitive_type))
+  (type_definition name: (identifier) type: (primitive_type))
+  (type_definition name: (identifier) type: (primitive_type))
+  (type_definition name: (identifier) type: (primitive_type))
+  (type_definition name: (identifier) type: (primitive_type))
+  (type_definition name: (identifier) type: (primitive_type))
+  (type_definition name: (identifier) type: (primitive_type)))

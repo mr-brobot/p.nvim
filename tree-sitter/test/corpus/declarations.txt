@@ -1,0 +1,155 @@
+================
+Foreign type definition
+================
+
+type Foo;
+
+---
+
+(source_file
+  (foreign_type_definition
+    name: (identifier)))
+
+================
+Type alias definition
+================
+
+type Foo = int;
+
+---
+
+(source_file
+  (type_definition
+    name: (identifier)
+    type: (primitive_type)))
+
+================
+Named tuple type alias
+================
+
+type Pair = (x: int, y: bool);
+
+---
+
+(source_file
+  (type_definition
+    name: (identifier)
+    type: (named_tuple_type
+      (type_field
+        name: (identifier)
+        (primitive_type))
+      (type_field
+        name: (identifier)
+        (primitive_type)))))
+
+================
+Enum definition
+================
+
+enum Color { Red, Green, Blue }
+
+---
+
+(source_file
+  (enum_type_definition
+    name: (identifier)
+    (enum_element_list
+      element: (identifier)
+      element: (identifier)
+      element: (identifier))))
+
+================
+Numbered enum definition
+================
+
+enum Priority { Low = 0, High = 1 }
+
+---
+
+(source_file
+  (enum_type_definition
+    name: (identifier)
+    (numbered_enum_element_list
+      (numbered_enum_element
+        name: (identifier)
+        value: (integer_literal))
+      (numbered_enum_element
+        name: (identifier)
+        value: (integer_literal)))))
+
+================
+Event declaration without payload
+================
+
+event eStart;
+
+---
+
+(source_file
+  (event_declaration
+    name: (identifier)))
+
+================
+Event declaration with payload
+================
+
+event eRequest: (id: int, payload: string);
+
+---
+
+(source_file
+  (event_declaration
+    name: (identifier)
+    payload: (named_tuple_type
+      (type_field
+        name: (identifier)
+        (primitive_type))
+      (type_field
+        name: (identifier)
+        (primitive_type)))))
+
+================
+Event set declaration
+================
+
+eventset ES = { eRequest, eResponse, halt };
+
+---
+
+(source_file
+  (event_set_declaration
+    name: (identifier)
+    (event_set_literal
+      (identifier)
+      (identifier)
+      (halt_event))))
+
+================
+Interface declaration
+================
+
+interface IServer(int) receives eRequest, eResponse;
+
+---
+
+(source_file
+  (interface_declaration
+    name: (identifier)
+    payload: (primitive_type)
+    (non_default_event_list
+      (identifier)
+      (identifier))))
+
+================
+Global param declaration
+================
+
+param config: int;
+
+---
+
+(source_file
+  (global_param_declaration
+    (identifier_list
+      (identifier))
+    type: (primitive_type)))

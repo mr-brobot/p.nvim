@@ -1,0 +1,25 @@
+{
+  "grammars": [
+    {
+      "name": "p",
+      "camelcase": "P",
+      "scope": "source.p",
+      "path": ".",
+      "file-types": ["p"],
+      "highlights": "queries/highlights.scm",
+      "folds": "queries/folds.scm",
+      "indents": "queries/indents.scm",
+      "locals": "queries/locals.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "Apache-2.0",
+    "description": "P language grammar for tree-sitter"
+  },
+  "bindings": {
+    "c": true,
+    "node": true,
+    "rust": true
+  }
+}

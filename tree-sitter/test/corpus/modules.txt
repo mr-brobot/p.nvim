@@ -1,0 +1,114 @@
+================
+Named module declaration
+================
+
+module M = { Foo, Bar -> IBaz };
+
+---
+
+(source_file
+  (named_module_declaration
+    name: (identifier)
+    (primitive_module_expression
+      (bind_expression
+        machine: (identifier))
+      (bind_expression
+        machine: (identifier)
+        interface: (identifier)))))
+
+================
+Safety test
+================
+
+test tcMultiClient [main = TestDriver] : compose TestDriver, { Client, Server -> IServer };
+
+---
+
+(source_file
+  (test_declaration
+    name: (identifier)
+    main_machine: (identifier)
+    (compose_module_expression
+      (named_module (identifier))
+      (primitive_module_expression
+        (bind_expression machine: (identifier))
+        (bind_expression
+          machine: (identifier)
+          interface: (identifier))))))
+
+================
+Refinement test
+================
+
+test tcRefine [main = M] : Impl refines Spec;
+
+---
+
+(source_file
+  (test_declaration
+    name: (identifier)
+    main_machine: (identifier)
+    (named_module (identifier))
+    (named_module (identifier))))
+
+================
+Implementation declaration
+================
+
+implementation DefaultImpl [main = Main] : { Main };
+
+---
+
+(source_file
+  (implementation_declaration
+    name: (identifier)
+    main_machine: (identifier)
+    (primitive_module_expression
+      (bind_expression machine: (identifier)))))
+
+================
+Union module expression
+================
+
+module Combined = union M1, M2;
+
+---
+
+(source_file
+  (named_module_declaration
+    name: (identifier)
+    (union_module_expression
+      (named_module (identifier))
+      (named_module (identifier)))))
+
+================
+Assert module expression
+================
+
+test tc [main = Driver] : assert Safety in { Driver, Server };
+
+---
+
+(source_file
+  (test_declaration
+    name: (identifier)
+    main_machine: (identifier)
+    (assert_module_expression
+      (identifier_list (identifier))
+      (primitive_module_expression
+        (bind_expression machine: (identifier))
+        (bind_expression machine: (identifier))))))
+
+================
+Implementation without main
+================
+
+implementation Impl : { Foo };
+
+---
+
+(source_file
+  (implementation_declaration
+    name: (identifier)
+    (primitive_module_expression
+      (bind_expression machine: (identifier)))))

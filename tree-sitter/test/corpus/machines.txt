@@ -1,0 +1,285 @@
+================
+Minimal machine
+================
+
+machine M {
+  start state S {
+  }
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (machine_body
+      (state_declaration
+        (start_modifier)
+        name: (identifier)))))
+
+================
+Machine with receives and sends
+================
+
+machine M
+  receives eA, eB;
+  sends eC;
+{
+  start state S {}
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (receives_sends
+      (event_set_literal
+        (identifier)
+        (identifier)))
+    (receives_sends
+      (event_set_literal
+        (identifier)))
+    (machine_body
+      (state_declaration
+        (start_modifier)
+        name: (identifier)))))
+
+================
+Spec machine
+================
+
+spec Monitor observes eRequest, eResponse {
+  start state Init {
+  }
+}
+
+---
+
+(source_file
+  (spec_machine_declaration
+    name: (identifier)
+    (event_set_literal
+      (identifier)
+      (identifier))
+    (machine_body
+      (state_declaration
+        (start_modifier)
+        name: (identifier)))))
+
+================
+State with temperature modifier
+================
+
+machine M {
+  start hot state Busy {
+  }
+
+  cold state Done {
+  }
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (machine_body
+      (state_declaration
+        (start_modifier)
+        temperature: (temperature_modifier)
+        name: (identifier))
+      (state_declaration
+        temperature: (temperature_modifier)
+        name: (identifier)))))
+
+================
+State with entry and exit handlers
+================
+
+machine M {
+  start state S {
+    entry (payload: int) {
+      goto Next;
+    }
+    exit {
+    }
+  }
+  state Next {}
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (machine_body
+      (state_declaration
+        (start_modifier)
+        name: (identifier)
+        (state_entry
+          (anon_event_handler
+            (fun_param
+              name: (identifier)
+              type: (primitive_type))
+            (function_body
+              (goto_statement
+                target: (state_name
+                  (identifier))))))
+        (state_exit
+          (no_param_anon_event_handler
+            (function_body))))
+      (state_declaration
+        name: (identifier)))))
+
+================
+State with named entry handler
+================
+
+machine M {
+  fun myHandler(p: int) { }
+  start state S {
+    entry myHandler;
+  }
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (machine_body
+      (fun_declaration
+        name: (identifier)
+        (fun_param_list
+          (fun_param
+            name: (identifier)
+            type: (primitive_type)))
+        (function_body))
+      (state_declaration
+        (start_modifier)
+        name: (identifier)
+        (state_entry
+          handler: (identifier))))))
+
+================
+State with on-do and on-goto transitions
+================
+
+machine M {
+  start state S {
+    on eRequest do handleRequest;
+    on eResponse goto Done;
+    on eTimeout goto Retry with retryHandler;
+  }
+  state Done {}
+  state Retry {}
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (machine_body
+      (state_declaration
+        (start_modifier)
+        name: (identifier)
+        (on_event_do_action
+          (event_list (identifier))
+          handler: (identifier))
+        (on_event_goto_state
+          (event_list (identifier))
+          target: (state_name (identifier)))
+        (on_event_goto_state
+          (event_list (identifier))
+          target: (state_name (identifier))
+          handler: (identifier)))
+      (state_declaration name: (identifier))
+      (state_declaration name: (identifier)))))
+
+================
+State with defer and ignore
+================
+
+machine M {
+  start state S {
+    defer eTimeout;
+    ignore eHeartbeat, eStatus;
+  }
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (machine_body
+      (state_declaration
+        (start_modifier)
+        name: (identifier)
+        (state_defer
+          (non_default_event_list (identifier)))
+        (state_ignore
+          (non_default_event_list
+            (identifier)
+            (identifier)))))))
+
+================
+State with anonymous on-do handler
+================
+
+machine M {
+  start state S {
+    on eRequest do (payload: int) {
+      assert payload > 0;
+    }
+  }
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (machine_body
+      (state_declaration
+        (start_modifier)
+        name: (identifier)
+        (on_event_do_action
+          (event_list (identifier))
+          (anon_event_handler
+            (fun_param
+              name: (identifier)
+              type: (primitive_type))
+            (function_body
+              (assert_statement
+                assertion: (binary_expression
+                  left: (identifier_expression (identifier))
+                  right: (integer_literal))))))))))
+
+================
+Machine with var declaration
+================
+
+machine M {
+  var count: int;
+  var items: seq[string];
+  start state S {}
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (machine_body
+      (var_declaration
+        (identifier_list (identifier))
+        type: (primitive_type))
+      (var_declaration
+        (identifier_list (identifier))
+        type: (seq_type (primitive_type)))
+      (state_declaration
+        (start_modifier)
+        name: (identifier)))))

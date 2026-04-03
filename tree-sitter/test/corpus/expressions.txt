@@ -1,0 +1,428 @@
+================
+Arithmetic precedence
+================
+
+fun f(): int {
+  return a + b * c;
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    (function_body
+      (return_statement
+        (binary_expression
+          left: (identifier_expression (identifier))
+          right: (binary_expression
+            left: (identifier_expression (identifier))
+            right: (identifier_expression (identifier))))))))
+
+================
+Left associativity
+================
+
+fun f(): int {
+  return a - b - c;
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    (function_body
+      (return_statement
+        (binary_expression
+          left: (binary_expression
+            left: (identifier_expression (identifier))
+            right: (identifier_expression (identifier)))
+          right: (identifier_expression (identifier)))))))
+
+================
+Logical operators precedence
+================
+
+fun f(): bool {
+  return a && b || c;
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    (function_body
+      (return_statement
+        (binary_expression
+          left: (binary_expression
+            left: (identifier_expression (identifier))
+            right: (identifier_expression (identifier)))
+          right: (identifier_expression (identifier)))))))
+
+================
+Comparison and equality
+================
+
+fun f(): bool {
+  return a < b == c > d;
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    (function_body
+      (return_statement
+        (binary_expression
+          left: (binary_expression
+            left: (identifier_expression (identifier))
+            right: (identifier_expression (identifier)))
+          right: (binary_expression
+            left: (identifier_expression (identifier))
+            right: (identifier_expression (identifier))))))))
+
+================
+Unary operators
+================
+
+fun f(): int {
+  return -x;
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    (function_body
+      (return_statement
+        (unary_expression
+          (identifier_expression (identifier)))))))
+
+================
+Not operator
+================
+
+fun f(): bool {
+  return !flag;
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    (function_body
+      (return_statement
+        (unary_expression
+          (identifier_expression (identifier)))))))
+
+================
+Cast expression
+================
+
+fun f(): int {
+  return x as int;
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    (function_body
+      (return_statement
+        (cast_expression
+          (identifier_expression (identifier))
+          (primitive_type))))))
+
+================
+Named tuple access
+================
+
+fun f(): int {
+  return p.x;
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    (function_body
+      (return_statement
+        (named_tuple_access_expression
+          (identifier_expression (identifier))
+          field: (identifier))))))
+
+================
+Tuple index access
+================
+
+fun f(): int {
+  return p.0;
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    (function_body
+      (return_statement
+        (tuple_access_expression
+          (identifier_expression (identifier))
+          index: (integer_literal))))))
+
+================
+Seq/map access
+================
+
+fun f(): int {
+  return items[0];
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    (function_body
+      (return_statement
+        (seq_access_expression
+          (identifier_expression (identifier))
+          index: (integer_literal))))))
+
+================
+Function call expression
+================
+
+fun f(): int {
+  return helper(x, y);
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    (function_body
+      (return_statement
+        (fun_call_expression
+          function: (identifier)
+          (identifier_expression (identifier))
+          (identifier_expression (identifier)))))))
+
+================
+Choose expression
+================
+
+fun f(): int {
+  return choose(mySet);
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    (function_body
+      (return_statement
+        (choose_expression
+          (identifier_expression (identifier)))))))
+
+================
+Keyword expressions
+================
+
+fun f(): int {
+  var k: seq[int];
+  var m: map[int, int];
+  return sizeof(k) + sizeof(m);
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    (function_body
+      (var_declaration
+        (identifier_list (identifier))
+        type: (seq_type (primitive_type)))
+      (var_declaration
+        (identifier_list (identifier))
+        type: (map_type
+          key_type: (primitive_type)
+          value_type: (primitive_type)))
+      (return_statement
+        (binary_expression
+          left: (sizeof_expression
+            (identifier_expression (identifier)))
+          right: (sizeof_expression
+            (identifier_expression (identifier))))))))
+
+================
+Default expression
+================
+
+fun f(): int {
+  return default(int);
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    (function_body
+      (return_statement
+        (default_expression
+          (primitive_type))))))
+
+================
+Format expression
+================
+
+fun f(): string {
+  return format("hello {0}", x);
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    (function_body
+      (return_statement
+        (format_expression
+          (string_literal)
+          (identifier_expression (identifier)))))))
+
+================
+Nondet and fairnondet
+================
+
+fun f(): bool {
+  if ($)
+    return true;
+  return $$;
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    (function_body
+      (if_statement
+        (nondet_expression)
+        then: (return_statement
+          (boolean_literal)))
+      (return_statement
+        (fairnondet_expression)))))
+
+================
+This expression
+================
+
+machine M {
+  start state S {
+    entry {
+      send this, eRequest;
+    }
+  }
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (machine_body
+      (state_declaration
+        (start_modifier)
+        name: (identifier)
+        (state_entry
+          (anon_event_handler
+            (function_body
+              (send_statement
+                target: (this_expression)
+                event: (identifier_expression (identifier))))))))))
+
+================
+New expression
+================
+
+fun f(): machine {
+  return new Client(42);
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    (function_body
+      (return_statement
+        (new_expression
+          interface: (identifier)
+          (integer_literal))))))
+
+================
+In operator
+================
+
+fun f(): bool {
+  return x in myMap;
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    (function_body
+      (return_statement
+        (binary_expression
+          left: (identifier_expression (identifier))
+          right: (identifier_expression (identifier)))))))
+
+================
+Implies and iff
+================
+
+pure f(): bool = a ==> b <==> c;
+
+---
+
+(source_file
+  (pure_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    body: (binary_expression
+      left: (binary_expression
+        left: (identifier_expression (identifier))
+        right: (identifier_expression (identifier)))
+      right: (identifier_expression (identifier)))))

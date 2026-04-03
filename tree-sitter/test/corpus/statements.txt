@@ -1,0 +1,355 @@
+================
+Assert statement
+================
+
+machine M {
+  start state S {
+    entry {
+      assert x > 0;
+    }
+  }
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (machine_body
+      (state_declaration
+        (start_modifier)
+        name: (identifier)
+        (state_entry
+          (anon_event_handler
+            (function_body
+              (assert_statement
+                assertion: (binary_expression
+                  left: (identifier_expression (identifier))
+                  right: (integer_literal))))))))))
+
+================
+Assert with message
+================
+
+machine M {
+  start state S {
+    entry {
+      assert x > 0, "x must be positive";
+    }
+  }
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (machine_body
+      (state_declaration
+        (start_modifier)
+        name: (identifier)
+        (state_entry
+          (anon_event_handler
+            (function_body
+              (assert_statement
+                assertion: (binary_expression
+                  left: (identifier_expression (identifier))
+                  right: (integer_literal))
+                message: (string_literal)))))))))
+
+================
+Assign statement
+================
+
+machine M {
+  var x: int;
+  start state S {
+    entry {
+      x = 42;
+    }
+  }
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (machine_body
+      (var_declaration
+        (identifier_list (identifier))
+        type: (primitive_type))
+      (state_declaration
+        (start_modifier)
+        name: (identifier)
+        (state_entry
+          (anon_event_handler
+            (function_body
+              (assign_statement
+                (var_lvalue (identifier))
+                (integer_literal)))))))))
+
+================
+Send statement
+================
+
+machine M {
+  start state S {
+    entry {
+      send target, eRequest, 42;
+    }
+  }
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (machine_body
+      (state_declaration
+        (start_modifier)
+        name: (identifier)
+        (state_entry
+          (anon_event_handler
+            (function_body
+              (send_statement
+                target: (identifier_expression (identifier))
+                event: (identifier_expression (identifier))
+                (integer_literal)))))))))
+
+================
+If-else statement
+================
+
+machine M {
+  start state S {
+    entry {
+      if (x > 0)
+        goto A;
+      else
+        goto B;
+    }
+  }
+  state A {}
+  state B {}
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (machine_body
+      (state_declaration
+        (start_modifier)
+        name: (identifier)
+        (state_entry
+          (anon_event_handler
+            (function_body
+              (if_statement
+                (binary_expression
+                  left: (identifier_expression (identifier))
+                  right: (integer_literal))
+                then: (goto_statement
+                  target: (state_name (identifier)))
+                else: (goto_statement
+                  target: (state_name (identifier))))))))
+      (state_declaration name: (identifier))
+      (state_declaration name: (identifier)))))
+
+================
+While statement
+================
+
+machine M {
+  var i: int;
+  start state S {
+    entry {
+      while (i < 10) {
+        i = i + 1;
+      }
+    }
+  }
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (machine_body
+      (var_declaration
+        (identifier_list (identifier))
+        type: (primitive_type))
+      (state_declaration
+        (start_modifier)
+        name: (identifier)
+        (state_entry
+          (anon_event_handler
+            (function_body
+              (while_statement
+                (binary_expression
+                  left: (identifier_expression (identifier))
+                  right: (integer_literal))
+                (compound_statement
+                  (assign_statement
+                    (var_lvalue (identifier))
+                    (binary_expression
+                      left: (identifier_expression (identifier))
+                      right: (integer_literal))))))))))))
+
+================
+Foreach statement
+================
+
+machine M {
+  start state S {
+    entry {
+      foreach (item in items) {
+        print item;
+      }
+    }
+  }
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (machine_body
+      (state_declaration
+        (start_modifier)
+        name: (identifier)
+        (state_entry
+          (anon_event_handler
+            (function_body
+              (foreach_statement
+                item: (identifier)
+                collection: (identifier_expression (identifier))
+                body: (compound_statement
+                  (print_statement
+                    message: (identifier_expression (identifier))))))))))))
+
+================
+Receive statement
+================
+
+machine M {
+  start state S {
+    entry {
+      receive {
+        case eResponse: (payload: int) {
+          assert payload > 0;
+        }
+      }
+    }
+  }
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (machine_body
+      (state_declaration
+        (start_modifier)
+        name: (identifier)
+        (state_entry
+          (anon_event_handler
+            (function_body
+              (receive_statement
+                (receive_case
+                  (event_list (identifier))
+                  (anon_event_handler
+                    (fun_param
+                      name: (identifier)
+                      type: (primitive_type))
+                    (function_body
+                      (assert_statement
+                        assertion: (binary_expression
+                          left: (identifier_expression (identifier))
+                          right: (integer_literal))))))))))))))
+
+================
+Raise statement
+================
+
+machine M {
+  start state S {
+    entry {
+      raise eRequest, 42;
+    }
+  }
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (machine_body
+      (state_declaration
+        (start_modifier)
+        name: (identifier)
+        (state_entry
+          (anon_event_handler
+            (function_body
+              (raise_statement
+                (identifier_expression (identifier))
+                (integer_literal)))))))))
+
+================
+New statement
+================
+
+machine M {
+  start state S {
+    entry {
+      new Client(42);
+    }
+  }
+}
+
+---
+
+(source_file
+  (impl_machine_declaration
+    name: (identifier)
+    (machine_body
+      (state_declaration
+        (start_modifier)
+        name: (identifier)
+        (state_entry
+          (anon_event_handler
+            (function_body
+              (new_statement
+                interface: (identifier)
+                (integer_literal)))))))))
+
+================
+Return and control flow statements
+================
+
+fun helper(): int {
+  if (true)
+    return 1;
+  break;
+  continue;
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    return_type: (primitive_type)
+    (function_body
+      (if_statement
+        (boolean_literal)
+        then: (return_statement
+          (integer_literal)))
+      (break_statement)
+      (continue_statement))))

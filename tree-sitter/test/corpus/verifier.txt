@@ -1,0 +1,186 @@
+================
+Invariant declaration
+================
+
+invariant Safety: x > 0;
+
+---
+
+(source_file
+  (invariant_declaration
+    name: (identifier)
+    body: (binary_expression
+      left: (identifier_expression (identifier))
+      right: (integer_literal))))
+
+================
+Axiom declaration
+================
+
+axiom x > 0;
+
+---
+
+(source_file
+  (axiom_declaration
+    body: (binary_expression
+      left: (identifier_expression (identifier))
+      right: (integer_literal))))
+
+================
+Assume on start declaration
+================
+
+init-condition x == 0;
+
+---
+
+(source_file
+  (assume_on_start_declaration
+    body: (binary_expression
+      left: (identifier_expression (identifier))
+      right: (integer_literal))))
+
+================
+Pure declaration with body
+================
+
+pure add(x: int, y: int): int = x + y;
+
+---
+
+(source_file
+  (pure_declaration
+    name: (identifier)
+    (fun_param_list
+      (fun_param name: (identifier) type: (primitive_type))
+      (fun_param name: (identifier) type: (primitive_type)))
+    return_type: (primitive_type)
+    body: (binary_expression
+      left: (identifier_expression (identifier))
+      right: (identifier_expression (identifier)))))
+
+================
+Pure declaration without body
+================
+
+pure abs(x: int): int;
+
+---
+
+(source_file
+  (pure_declaration
+    name: (identifier)
+    (fun_param_list
+      (fun_param name: (identifier) type: (primitive_type)))
+    return_type: (primitive_type)))
+
+================
+Invariant group with Lemma
+================
+
+Lemma Safety {
+  invariant Inv1: x > 0;
+  invariant Inv2: y > 0;
+}
+
+---
+
+(source_file
+  (invariant_group_declaration
+    name: (identifier)
+    (invariant_declaration
+      name: (identifier)
+      body: (binary_expression
+        left: (identifier_expression (identifier))
+        right: (integer_literal)))
+    (invariant_declaration
+      name: (identifier)
+      body: (binary_expression
+        left: (identifier_expression (identifier))
+        right: (integer_literal)))))
+
+================
+Proof block
+================
+
+Proof {
+  prove * using *;
+}
+
+---
+
+(source_file
+  (proof_block_declaration
+    (prove_item)))
+
+================
+Quantifier expressions
+================
+
+invariant AllPositive: forall (x: int) :: x > 0;
+
+---
+
+(source_file
+  (invariant_declaration
+    name: (identifier)
+    body: (quantifier_expression
+      (fun_param_list
+        (fun_param name: (identifier) type: (primitive_type)))
+      body: (binary_expression
+        left: (identifier_expression (identifier))
+        right: (integer_literal)))))
+
+================
+Test expression (is)
+================
+
+fun f(m: machine): bool {
+  return m is Client;
+}
+
+---
+
+(source_file
+  (fun_declaration
+    name: (identifier)
+    (fun_param_list
+      (fun_param name: (identifier) type: (primitive_type)))
+    return_type: (primitive_type)
+    (function_body
+      (return_statement
+        (test_expression
+          (identifier_expression (identifier))
+          kind: (identifier))))))
+
+================
+Foreign function declaration
+================
+
+fun foreignHelper(x: int): int;
+
+---
+
+(source_file
+  (foreign_fun_declaration
+    name: (identifier)
+    (fun_param_list
+      (fun_param name: (identifier) type: (primitive_type)))
+    return_type: (primitive_type)))
+
+================
+Foreign function with creates
+================
+
+fun createClient(x: int): machine creates IClient;
+
+---
+
+(source_file
+  (foreign_fun_declaration
+    name: (identifier)
+    (fun_param_list
+      (fun_param name: (identifier) type: (primitive_type)))
+    return_type: (primitive_type)
+    interface: (identifier)))
