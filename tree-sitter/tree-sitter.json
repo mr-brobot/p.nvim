@@ -5,11 +5,7 @@
       "camelcase": "P",
       "scope": "source.p",
       "path": ".",
-      "file-types": ["p"],
-      "highlights": "queries/highlights.scm",
-      "folds": "queries/folds.scm",
-      "indents": "queries/indents.scm",
-      "locals": "queries/locals.scm"
+      "file-types": ["p"]
     }
   ],
   "metadata": {
